@@ -14,7 +14,7 @@ function FooterStyle1({ menuData }: { menuData: any }) {
             <div className="te-footer-grid te-footer-grid-5">
                
             {menuData && Array.isArray(menuData?.footer_menus) && menuData?.footer_menus[0]?.items?.map((menu: any) => (
-                                            <FooterWidget key={menu.id} title={menu?.label} links={menu?.children} />
+                                            <FooterWidget key={menu?.id} title={menu?.label} links={menu?.children} />
                                           ))} 
                                                    
                                          

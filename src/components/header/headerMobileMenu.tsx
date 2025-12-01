@@ -21,6 +21,7 @@ function HeaderMobileMenu({ menuData }: { menuData: any }) {
   // Check if menu data is loading (show loading only if menuData is null/undefined)
   const isLoading = !menuData || menuData?.items === undefined;
 
+
   return (
     <>
       <button 
@@ -66,6 +67,9 @@ function HeaderMobileMenu({ menuData }: { menuData: any }) {
             menuData?.items.map((item: any, index: number) => (
               item?.is_mega_menu ? (
                 <DropDownSubMenu key={index} label={item.label} items={item?.mega_menu_children_columns} onNavigate={() => setIsMenuOpen(false)} />
+              ) : item?.children?.length > 0 ? (
+                <DropDownSubMenu key={index} label={item.label} items={item?.children} onNavigate={() => setIsMenuOpen(false)} />
+
               ) : (
                 <Link key={index} href={item?.url} prefetch={false} className="te-navbar-link-mobile" onClick={() => setIsMenuOpen(false)}>{item?.label}</Link>
               )

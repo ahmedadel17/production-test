@@ -91,6 +91,17 @@ const AccountDropdown: React.FC = () => {
       url: "/dashboard",
     },
     {
+
+      title: t("Notifications"),
+      icon: (
+        <>
+          <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+          <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+        </>
+      ),
+      url: "/dashboard/notifications",
+    },
+    {
       title: t("My Rewards"),
       icon: (
         <>
@@ -112,30 +123,30 @@ const AccountDropdown: React.FC = () => {
       ),
       url: "/dashboard/orders",
     },
-    {
-      title: t("Track Order"),
-      icon: (
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
-        />
-      ),
-      url: "/dashboard/track",
-    },
-    {
-      title: t("Return Items"),
-      icon: (
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-        />
-      ),
-      url: "/dashboard/returns",
-    },
+    // {
+    //   title: t("Track Order"),
+    //   icon: (
+    //     <path
+    //       strokeLinecap="round"
+    //       strokeLinejoin="round"
+    //       strokeWidth={2}
+    //       d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
+    //     />
+    //   ),
+    //   url: "/dashboard/track",
+    // },
+    // {
+    //   title: t("Return Items"),
+    //   icon: (
+    //     <path
+    //       strokeLinecap="round"
+    //       strokeLinejoin="round"
+    //       strokeWidth={2}
+    //       d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+    //     />
+    //   ),
+    //   url: "/dashboard/returns",
+    // },
     {
       title: t("Wishlist"),
       icon: (

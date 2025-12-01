@@ -31,12 +31,9 @@ async function ProductDetailsPage({ params }: { params: { slug: string } }) {
 
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
 
-        {/* <!-- Left Side - Image Slider --> */}
         <div>
             <div className="sticky top-8 space-y-6">
-                {/* <?php include 'template-parts/product/product-gallery.php'; ?> */}
                 <ProductGallery2 images={[product.data.data.thumbnail,...product.data.data.gallery]} />
-                {/* <ProductGalleryCarousel images={[,product.data.data.thumbnail,...product.data.data.gallery]} discount="20% OFF" /> */}
             </div>
         </div>
 

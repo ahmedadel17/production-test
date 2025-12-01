@@ -107,43 +107,45 @@ function ProductPagination({
   }
 
   return (
-    <div className="pagination-wrapper">
-      <div className="te-table-pagination flex justify-between items-center flex-wrap gap-4 max-md:justify-center max-md:text-center">
-        <div className="te-pagination-info flex items-center max-md:order-2 max-md:w-full max-md:justify-center">
+    <div className="pagination-wrapper mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+      <div className="te-table-pagination flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="te-pagination-info flex items-center order-2 sm:order-1">
           <span className="te-pagination-info-text text-sm text-gray-600 dark:text-gray-400">
-            {t('Showing')}
-            <span className="te-pagination-info-number font-semibold text-gray-900 dark:text-gray-100 mx-1">
+            {t('Showing')}{' '}
+            <span className="te-pagination-info-number font-semibold text-gray-900 dark:text-gray-100">
               {startItem}
             </span>
-            {t('to')}
-            <span className="te-pagination-info-number font-semibold text-gray-900 dark:text-gray-100 mx-1">
+            {' '}{t('to')}{' '}
+            <span className="te-pagination-info-number font-semibold text-gray-900 dark:text-gray-100">
               {endItem}
-            </span>{t('of')}
-            <span className="te-pagination-info-number font-semibold text-gray-900 dark:text-gray-100 mx-1">
+            </span>
+            {' '}{t('of')}{' '}
+            <span className="te-pagination-info-number font-semibold text-gray-900 dark:text-gray-100">
               {totalItems}
-            </span>{t('result')}{totalItems !== 1 ? t('s') : ''}
-          </span>{t('results')}
+            </span>
+            {' '}{t('result')}{totalItems !== 1 ? t('s') : ''}
+          </span>
         </div>
 
-        <nav className="te-pagination te-pagination-responsive flex justify-center items-center">
-          <ul className="te-pagination-list flex items-center gap-1 list-none m-0 p-0">
+        <nav className="te-pagination te-pagination-responsive flex justify-center items-center order-1 sm:order-2">
+          <ul className="te-pagination-list flex items-center gap-2 list-none m-0 p-0">
             {/* Previous Button */}
             <li>
               <button
                 type="button"
                 onClick={handlePrevious}
                 disabled={currentPage === 1}
-                className={`te-pagination-nav flex items-center justify-center gap-2 min-w-10 h-10 px-2 py-2 text-sm font-medium border rounded-md transition-all duration-200 ${
+                className={`te-pagination-nav flex items-center justify-center gap-1.5 min-w-[2.5rem] h-10 px-3 py-2 text-sm font-medium border rounded-lg transition-all duration-200 ${
                   currentPage === 1
                     ? 'text-gray-400 bg-gray-100 dark:bg-gray-800 dark:text-gray-600 border-gray-300 dark:border-gray-600 cursor-not-allowed'
-                    : 'text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-primary-200 focus:border-primary-500'
+                    : 'text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-primary-500 dark:hover:border-primary-400 hover:text-primary-600 dark:hover:text-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 focus:border-primary-500'
                 }`}
                 aria-label="Previous page"
               >
-                <svg className={`w-4 h-4 ${isRTL ? 'rtl:rotate-180' : ''}`} width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg className={`w-4 h-4 ${isRTL ? 'rtl:rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m15 18-6-6 6-6"></path>
                 </svg>
-                <span className="te-pagination-nav-text inline max-sm:hidden">{t('Previous')}</span>
+                <span className="te-pagination-nav-text hidden sm:inline">{t('Previous')}</span>
               </button>
             </li>
 
@@ -151,17 +153,17 @@ function ProductPagination({
             {getPageNumbers().map((page, index) => (
               <li key={index} className="te-pagination-mobile-hide hidden sm:block">
                 {page === '...' ? (
-                  <span className="te-pagination-ellipsis flex items-center justify-center min-w-10 h-10 px-2 py-3 text-sm font-medium text-gray-500 dark:text-gray-400">
+                  <span className="te-pagination-ellipsis flex items-center justify-center min-w-[2.5rem] h-10 px-2 text-sm font-medium text-gray-500 dark:text-gray-400">
                     ...
                   </span>
                 ) : (
                   <button
                     type="button"
                     onClick={() => handlePageChange(page as number)}
-                    className={`te-pagination-link flex items-center justify-center min-w-10 h-10 px-2 py-3 text-sm font-medium border rounded-md transition-all duration-200 ${
+                    className={`te-pagination-link flex items-center justify-center min-w-[2.5rem] h-10 px-3 text-sm font-medium border rounded-lg transition-all duration-200 ${
                       page === currentPage
-                        ? 'text-white bg-primary-500 border-primary-500'
-                        : 'text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-primary-200 focus:border-primary-500'
+                        ? 'text-white bg-primary-600 dark:bg-primary-500 border-primary-600 dark:border-primary-500 shadow-sm'
+                        : 'text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-primary-500 dark:hover:border-primary-400 hover:text-primary-600 dark:hover:text-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 focus:border-primary-500'
                     }`}
                     aria-label={`Go to page ${page}`}
                     aria-current={page === currentPage ? 'page' : undefined}
@@ -173,8 +175,8 @@ function ProductPagination({
             ))}
 
             {/* Mobile Current Page Display */}
-            <li className="te-pagination-mobile-show hidden max-sm:block">
-              <span className="te-pagination-current flex items-center justify-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-md">
+            <li className="te-pagination-mobile-show block sm:hidden">
+              <span className="te-pagination-current flex items-center justify-center px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-lg">
                 {currentPage} / {totalPages}
               </span>
             </li>
@@ -185,15 +187,15 @@ function ProductPagination({
                 type="button"
                 onClick={handleNext}
                 disabled={currentPage === totalPages}
-                className={`te-pagination-nav flex items-center justify-center gap-2 min-w-10 h-10 px-2 py-2 text-sm font-medium border rounded-md transition-all duration-200 ${
+                className={`te-pagination-nav flex items-center justify-center gap-1.5 min-w-[2.5rem] h-10 px-3 py-2 text-sm font-medium border rounded-lg transition-all duration-200 ${
                   currentPage === totalPages
                     ? 'text-gray-400 bg-gray-100 dark:bg-gray-800 dark:text-gray-600 border-gray-300 dark:border-gray-600 cursor-not-allowed'
-                    : 'text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-400 dark:hover:border-gray-500 hover:text-gray-900 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-primary-200 focus:border-primary-500'
+                    : 'text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-primary-500 dark:hover:border-primary-400 hover:text-primary-600 dark:hover:text-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800 focus:border-primary-500'
                 }`}
                 aria-label="Next page"
               >
-                <span className="te-pagination-nav-text inline max-sm:hidden">{t("Next")}</span>
-                <svg className={`w-4 h-4 ${isRTL ? 'rtl:rotate-180' : ''}`} width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <span className="te-pagination-nav-text hidden sm:inline">{t("Next")}</span>
+                <svg className={`w-4 h-4 ${isRTL ? 'rtl:rotate-180' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m9 18 6-6-6-6"></path>
                 </svg>
               </button>

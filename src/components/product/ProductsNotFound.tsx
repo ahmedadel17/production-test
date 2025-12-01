@@ -58,3 +58,12 @@ export default function ProductsNotFound({ searchQuery }: ProductsNotFoundProps)
   );
 }
 
+
+
+
+
+
+
+
+
+

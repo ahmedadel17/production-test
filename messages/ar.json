@@ -735,7 +735,7 @@
    "Edit Address":"تعديل العنوان",
    "Are you sure you want to delete this address?":"هل أنت متأكد من حذف هذا العنوان؟",
    "Please login to view your addresses":"يرجى تسجيل الدخول لعرض عناوينك",
-   "Failed to load addresses Please try again":"فشل في تحميل العناوين. يرجى المحاولة مرة أخرى",
+   "Failed to load addresses Please try again":"فشل في تحميل العناوين يرجى المحاولة مرة أخرى",
    "Loading wishlist":"جاري تحميل قائمة المفضلة",
    "Loading notifications":"جاري تحميل الإشعارات",
    "Wallet Center":"مركز المحفظة",
@@ -942,5 +942,14 @@
    "You have not placed any orders yet":"لم تطلب أي طلبات بعد",
    "Removed from compare":"تم إزالة المنتج من المقارنة",
    "Added to compare":"تم إضافة المنتج إلى المقارنة",
-   "You can only compare up to 4 products at a time":"يمكنك مقارنة 4 منتجات فقط في الوقت الواحد"
+   "You can only compare up to 4 products at a time":"يمكنك مقارنة 4 منتجات فقط في الوقت الواحد",
+   "New Arrivals":"المنتجات الجديدة",
+   "View More":"عرض المزيد",
+   "New Collection":"مجموعة جديدة",
+   "Exclusive Discounts on the Best Products":"خصومات حصرية على أفضل المنتجات",
+   "Do not Miss the Opportunity":"لا تفوت الفرصة",
+   "Shop Now":"تسوق الآن",
+   "Testimonial text that can be replaced in this space Testimonial text that can be replaced in this space":"نص تجريبي يمكن استبداله في هذه المساحة نص تجريبي يمكن استبداله في هذه المساحة",
+   "Exclusive Discounts on the Best Products":"خصومات حصرية على أفضل المنتجات",
+   "Testimonial text that can be replaced in this space Testimonial text that can be replaced in this space":"نص تجريبي يمكن استبداله في هذه المساحةنص تجريبي يمكن استبداله في هذه المساحة"
 }

@@ -6,6 +6,11 @@ import { unstable_cache } from 'next/cache';
 import { SliderComponent } from '@/components/Home/sliderComponent';
 import ProductSlider from '@/components/Home/productSlider';
 import HomeBuilder from '@/components/Home/homeBuilder';
+import GridComponent from '@/components/Home/gridComponent';
+import NewlyAdded from '@/components/Home/newlyAdded';
+import Banner from '@/components/Home/banner';
+import CustomersOpinions from '@/components/Home/customersOpinions';
+import FeaturesCard from '@/components/Home/featuresCards';
 
 // Enable caching for this page (revalidate every 60 seconds)
 export const revalidate = 60;
@@ -37,6 +42,7 @@ async function getHomeData(locale: string) {
     async (locale: string) => {
       try {
         const home = await getRequest('/home-v2', {}, null, locale);
+        console.log('home 📱',home);
         return home;
       } catch (error) {
         console.error('Error fetching home data:', error);
@@ -84,6 +90,7 @@ async function HomeContent() {
   })) || [];
 
   const slides = home.data.sections?.sliders?.data || [];
+  console.log('home 📱',home.data);
 
   return (
     // <HomeBuilder />
@@ -94,9 +101,15 @@ async function HomeContent() {
             {slides.length > 0 && (
                 <SliderComponent slides={slides} initialIsRTL={isRTL} />
             )}
+           
+            <GridComponent />
+            <NewlyAdded data={home?.data?.sections?.new_arrivals?.data}/>
+            <Banner />
             {featuredProducts.length > 0 && (
                 <ProductSlider products={featuredProducts} initialIsRTL={isRTL} />
             )}
+            <CustomersOpinions />
+            <FeaturesCard />
           </div>
         </div>
       </div>
